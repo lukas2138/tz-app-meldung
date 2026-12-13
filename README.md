@@ -22,8 +22,9 @@ Die ausführliche Bedienungsanleitung steht in der App unter **„Anleitung“**
   Die PDF enthält die Meldung als eingebettete Datei `tz-meldung.json` und lässt sich wieder einlesen.
 - **Weitergabe**: PDF teilen (Teilen-Menü), Link, QR-Code (mehrteilig bei langen Meldungen), QR-Codes als PDF,
   Handy als QR-Scanner für den PC.
-- **Übergabe an das Einsatztagebuch** (`tz-app-einsatztagebuch`): „→ An ETB übergeben“ öffnet das ETB und bereitet dort einen
-  Eintrag mit der Meldungs-PDF als Anlage vor; auf anderen Geräten die PDF im ETB über „✉ Meldung übernehmen“ einlesen.
+- **Übergabe an das Einsatztagebuch** (`tz-app-einsatztagebuch`): „→ An ETB übergeben“ bereitet im ETB einen Eintrag mit der
+  Meldungs-PDF als Anlage vor – in einem bereits geöffneten ETB-Tab (über `bruecke.html` des ETB und BroadcastChannel),
+  sonst in einem neuen Tab; auf anderen Geräten die PDF im ETB über „✉ Meldung übernehmen“ einlesen.
 - Helles/dunkles Layout, offline-fähig (PWA), Sicherung aller Meldungen als Datei.
 
 ## Aufbau

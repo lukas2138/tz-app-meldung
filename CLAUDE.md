@@ -22,3 +22,5 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
   - Jede Meldungs-PDF enthält die eingebettete Datei `tz-meldung.json` (Format `tz-meldung`, siehe `src/codec.ts`).
     `src/pdfdaten.ts` gibt es gleichlautend in beiden Repos – Änderungen am Format in beiden Apps nachziehen.
   - Direkte Übergabe per `postMessage` (`src/etb.ts`): `tz-etb-bereit` → `tz-meldung` { name, pdf } → `tz-etb-ergebnis`.
+  - Bereits geöffnete ETB-Tabs (Issue #2): unsichtbares iframe `bruecke.html` des ETB (`EtbBruecke`), dieses erreicht die
+    Tabs über BroadcastChannel `tz-etb-meldung`.

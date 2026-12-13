@@ -1,6 +1,6 @@
 import './style.css';
 import { TeileSammler, dateiInhalt, dateiLesen, linkFuer, lesen, qrInhalte, type Teil } from './codec';
-import { ETB_ADRESSE, anEtbUebergeben } from './etb';
+import { ETB_ADRESSE, ETB_FENSTER, EtbBruecke, anEtbUebergeben } from './etb';
 import { empfangen, scannerAdresse, scannerKennungAusAdresse, verbinden, type Empfaenger, type Sender } from './fernscanner';
 import {
   STAND_TEXT,
@@ -640,23 +640,50 @@ btnQrPdf.addEventListener('click', () =>
 );
 
 const btnEtb = $<HTMLButtonElement>('btn-etb');
-btnEtb.addEventListener('click', () => {
-  if (!festgeschrieben(aktiv)) {
-    fehler(new Error('Bitte die Meldung zuerst absenden bzw. den Eingang erfassen.'));
-    return;
-  }
-  // Fenster direkt im Klick öffnen, sonst blockiert der Browser das Pop-up
-  const w = window.open(ETB_ADRESSE + '#meldung-empfang', '_blank');
+const bruecke = new EtbBruecke(() => {
+  const n = bruecke.tabs.length;
+  btnEtb.title = !festgeschrieben(aktiv)
+    ? 'Erst nach dem Absenden bzw. Erfassen möglich'
+    : n
+      ? `Einsatztagebuch ist bereits geöffnet${bruecke.tabs[0]?.einsatz ? ` („${bruecke.tabs[0].einsatz}“)` : ''} – die Meldung geht in diesen Tab.`
+      : 'Öffnet das Einsatztagebuch in einem neuen Tab.';
+});
+
+function etbNeuerTab(m: Meldung): void {
+  // Fenster direkt im Klick öffnen, sonst blockiert der Browser das Pop-up.
+  // Der feste Fenstername sorgt dafür, dass ein von hier geöffneter ETB-Tab wiederverwendet wird.
+  const w = window.open(ETB_ADRESSE + '#meldung-empfang', ETB_FENSTER);
   if (!w) {
     fehler(new Error('Das Einsatztagebuch konnte nicht geöffnet werden (Pop-up blockiert?). Alternativ die PDF speichern und im ETB über „✉ Meldung übernehmen“ einlesen.'));
     return;
   }
-  const m = aktiv;
   const pdf = pdfErzeugen(m).then((r) => ({ name: dateiName(m, '.pdf'), bytes: r.bytes }));
   void mitKnopf(btnEtb, async () => {
     melden('Einsatztagebuch wird geöffnet …');
     const r = await anEtbUebergeben(w, pdf);
     melden((r.ok ? '✓ ' : '⚠ ') + r.text, 8000);
+  });
+}
+
+btnEtb.addEventListener('click', () => {
+  if (!festgeschrieben(aktiv)) {
+    fehler(new Error('Bitte die Meldung zuerst absenden bzw. den Eingang erfassen.'));
+    return;
+  }
+  const m = aktiv;
+  if (!bruecke.vorhanden) {
+    etbNeuerTab(m);
+    return;
+  }
+  // Einsatztagebuch ist bereits in einem Tab geöffnet → dorthin (Issue #2)
+  void mitKnopf(btnEtb, async () => {
+    melden('Meldung wird an das geöffnete Einsatztagebuch übergeben …');
+    const r = await bruecke.senden((await pdfErzeugen(m)).bytes);
+    if (r) {
+      melden((r.ok ? '✓ ' : '⚠ ') + r.text + (r.ok ? ' Das Einsatztagebuch ist bereits in einem Tab geöffnet – bitte dorthin wechseln.' : ''), 10000);
+      return;
+    }
+    melden('Das Einsatztagebuch ist nicht mehr geöffnet. Bitte noch einmal „→ An ETB übergeben“ tippen – es öffnet sich dann neu.', 8000);
   });
 });
 
