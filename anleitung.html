@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anleitung – Meldung</title>
+  <meta name="theme-color" content="#003399">
+  <script>try{var t=localStorage.getItem('tz-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t}catch(e){}</script>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/thema.ts"></script>
+</head>
+<body class="anleitung-druck">
+  <!--
+    PFLEGEHINWEIS: Diese Anleitung beschreibt den aktuellen Stand der App.
+    Bei JEDER Änderung an Funktionen, Bedienung, Knöpfen, Texten, PDF-Ausgabe oder Weitergabe
+    ist diese Datei im selben Commit mit anzupassen (siehe CLAUDE.md).
+  -->
+  <header class="kopf">
+    <a class="knopf-start" href="./">←&nbsp;Zur App</a>
+    <a class="knopf-start nur-breit" href="https://lukas2138.github.io/tz-app-startseite/">Alle Apps</a>
+    <h1>Anleitung</h1>
+    <span style="margin-left:auto"></span>
+    <button class="knopf-start" id="btn-thema" type="button"><span class="thema-symbol" data-thema-symbol></span><span class="nur-breit">&nbsp;Darstellung: <span data-thema-text>Automatisch</span></span></button>
+    <button class="knopf-start" onclick="window.print()">⎙<span class="nur-breit">&nbsp;Drucken</span></button>
+  </header>
+
+  <main class="textseite anleitung">
+    <section class="karte">
+      <h2>Inhalt</h2>
+      <ol class="inhalt">
+        <li><a href="#ueberblick">Überblick</a></li>
+        <li><a href="#ausgang">Meldung absenden (Ausgang)</a></li>
+        <li><a href="#eingang">Meldung empfangen (Eingang)</a></li>
+        <li><a href="#felder">Die Felder des Vordrucks</a></li>
+        <li><a href="#pdf">PDF, Drucken und als Datei weiterschicken</a></li>
+        <li><a href="#weitergabe">Link und QR-Code</a></li>
+        <li><a href="#etb">Übergabe an das Einsatztagebuch</a></li>
+        <li><a href="#pruefsumme">Festschreiben und Prüfsumme</a></li>
+        <li><a href="#liste">Mehrere Meldungen, Sicherung, Löschen</a></li>
+        <li><a href="#darstellung">Darstellung hell/dunkel</a></li>
+        <li><a href="#wichtig">Wichtig zu wissen</a></li>
+      </ol>
+    </section>
+
+    <section class="karte" id="ueberblick">
+      <h2>1. Überblick</h2>
+      <p>Mit der App wird der <strong>Allgemeine Meldevordruck (Fb Fü 1)</strong> ausgefüllt – für Meldungen zwischen den
+        Teileinheiten einer Einheit oder von der Einheit zur Führungsstelle. Der Aufbau entspricht der Vorlage:
+        oben <em>Nr.</em>, <em>Übermittelt</em>, <em>Absender</em> mit <em>Ausgang</em> und <em>Empfänger</em> mit
+        <em>Eingang</em>, in der Mitte der <em>Inhalt</em> (Merke: WO WANN WAS WIE WER), unten <em>Verfasser</em>,
+        <em>Abfassungszeit</em> und <em>Erledigung</em>.</p>
+      <ul>
+        <li>Alle Daten bleiben <strong>lokal auf dem Gerät</strong> im Browser – kein Login, kein Server.</li>
+        <li>Die App funktioniert nach dem ersten Aufruf auch <strong>ohne Internet</strong> und lässt sich über das Browser-Menü
+          („Zum Startbildschirm hinzufügen“ bzw. „App installieren“) wie eine App installieren.</li>
+        <li>Es gibt zwei Richtungen: <strong>Ausgang</strong> (ich sende) und <strong>Eingang</strong> (ich empfange).</li>
+        <li>Die Meldung lässt sich als <strong>PDF</strong> weiterschicken, per <strong>Link</strong> oder <strong>QR-Code</strong>
+          weitergeben und <strong>an ein Einsatztagebuch übergeben</strong> (App „Einsatztagebuch“).</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="ausgang">
+      <h2>2. Meldung absenden (Ausgang)</h2>
+      <ol>
+        <li>Oben rechts <strong>„+ Neue Meldung“</strong> tippen (beim ersten Start ist schon eine leere Meldung offen).
+          Die <em>Nr.</em> wird fortlaufend vorgeschlagen und kann geändert werden.</li>
+        <li>Oben <strong>„↗ Ausgang“</strong> ist gewählt.</li>
+        <li><em>Übermittelt</em> ankreuzen, <em>Absender</em>, <em>Empfänger</em>, <em>Inhalt</em> und <em>Verfasser</em>
+          ausfüllen. Alles wird beim Tippen gespeichert.</li>
+        <li><strong>„✉ Absenden“</strong> tippen. Im Dialog kann der Verfasser <strong>unterschreiben (freiwillig)</strong>,
+          dann <strong>„Absenden“</strong>.</li>
+      </ol>
+      <ul>
+        <li>Beim Absenden werden <strong>Ausgang</strong> (Datum und Uhrzeit) und – falls leer – die <strong>Abfassungszeit</strong>
+          auf jetzt gesetzt. Grundlage ist die Uhr des Geräts.</li>
+        <li>Danach ist die Meldung <strong>festgeschrieben</strong> (siehe <a href="#pruefsumme">Festschreiben</a>) und wird
+          weitergegeben: als <a href="#pdf">PDF</a>, per <a href="#weitergabe">Link oder QR-Code</a> oder
+          <a href="#etb">an das Einsatztagebuch</a>.</li>
+        <li>Pflichtangaben zum Absenden: Absender, Empfänger, Inhalt und Verfasser.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="eingang">
+      <h2>3. Meldung empfangen (Eingang)</h2>
+      <h3>a) Weitergegebene Meldung einlesen</h3>
+      <ol>
+        <li>Die Meldung über die PDF, den Link oder den QR-Code einlesen (siehe <a href="#weitergabe">Link und QR-Code</a>,
+          PDF in der Liste über <strong>„⤒ Meldung einlesen (PDF/Datei)“</strong>). Sie ist mit „Eingelesen“ gekennzeichnet.</li>
+        <li><strong>„✔ Eingang bestätigen“</strong> tippen – <strong>Eingang</strong> (Datum und Uhrzeit) wird auf jetzt gesetzt.</li>
+        <li>Unter <strong>„Erledigung“</strong> eintragen, was veranlasst wurde. Das wird beim Tippen gespeichert.</li>
+      </ol>
+      <h3>b) Meldung selbst mitschreiben (z. B. Funk, Telefon)</h3>
+      <ol>
+        <li>„+ Neue Meldung“ und oben <strong>„↘ Eingang“</strong> wählen.</li>
+        <li>Felder ausfüllen. <em>Ausgang</em> und <em>Abfassungszeit</em> des Absenders können von Hand eingetragen werden,
+          falls bekannt – sonst bleiben sie leer.</li>
+        <li><strong>„✔ Eingang erfassen“</strong> tippen (Unterschrift freiwillig) – <strong>Eingang</strong> wird auf jetzt
+          gesetzt und die Meldung festgeschrieben. Danach kann die <em>Erledigung</em> eingetragen werden.</li>
+      </ol>
+      <p class="hinweis">Pflichtangaben beim Erfassen: Absender, Empfänger und Inhalt.</p>
+    </section>
+
+    <section class="karte" id="felder">
+      <h2>4. Die Felder des Vordrucks</h2>
+      <table class="vergleich">
+        <thead><tr><th>Feld</th><th>Inhalt</th></tr></thead>
+        <tbody>
+          <tr><td>Nr.</td><td>Nummer der Meldung, fortlaufend vorgeschlagen (höchste Nr. der hier abgesendeten Meldungen + 1)</td></tr>
+          <tr><td>Übermittelt</td><td>Funk, Melder, Telefon, Fax-Nr. – mehrere möglich; bei Fax erscheint ein Feld für die Nummer</td></tr>
+          <tr><td>Absender / Empfänger</td><td>auch mehrzeilig</td></tr>
+          <tr><td>Ausgang / Eingang</td><td>Datum im Format <code>TTMMMJJ</code> (z. B. <code>13DEZ26</code>) und Uhrzeit <code>hhmm</code> (z. B. <code>1534</code>)</td></tr>
+          <tr><td>Inhalt</td><td>Merke: WO WANN WAS WIE WER. Unter dem Feld steht, wie viele Zeilen des Vordrucks belegt sind.
+            Blatt 1 hat 25 Zeilen; längere Meldungen laufen auf weiteren Blättern weiter.</td></tr>
+          <tr><td>Verfasser</td><td>Name; wird für die nächste Meldung vorgeschlagen. Unterschrift freiwillig beim Absenden bzw. Erfassen</td></tr>
+          <tr><td>Abfassungszeit</td><td>Datum-Zeit-Gruppe <code>TThhmmMMMJJ</code>, z. B. 13<strong>1534</strong>DEZ26 – die Uhrzeit (hhmm) fett</td></tr>
+          <tr><td>Erledigung</td><td>beim Empfänger, nach dem Eingang</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="karte" id="pdf">
+      <h2>5. PDF, Drucken und als Datei weiterschicken</h2>
+      <ul>
+        <li><strong>„⤓ PDF“</strong> speichert die Meldung als PDF im Format <strong>DIN A5 hoch</strong>, aufgebaut wie die Vorlage.
+          <strong>„⎙ Drucken“</strong> öffnet dieselbe PDF zum Drucken.</li>
+        <li><strong>„↗ PDF teilen …“</strong> (auf Handys und Tablets) öffnet das Teilen-Menü des Geräts – z. B. Messenger, E-Mail,
+          AirDrop oder Nearby Share. Lehnt der Browser das ab, wird die PDF gespeichert.</li>
+        <li><strong>Die PDF enthält die Meldung zusätzlich als Daten</strong> (eingebettete Datei <code>tz-meldung.json</code>).
+          Der Empfänger kann sie deshalb in der App „Meldung“ einlesen (Eingang bestätigen, Erledigung eintragen) oder im
+          Einsatztagebuch als Eintrag übernehmen. Für jeden anderen ist sie ein normaler Ausdruck.</li>
+        <li>Nach dem Festschreiben werden die nicht beschriebenen Zeilen des Inhalts <strong>grau ausgefüllt und mit einer
+          Z-Linie entwertet</strong> („Ende der Meldung, Rest entwertet“), damit nichts nachgetragen werden kann. Unter dem
+          Vordruck steht der Anfang der Prüfsumme.</li>
+        <li>Ein <strong>Entwurf</strong> wird ohne Entwertung gedruckt und unten als „ENTWURF – nicht abgesendet“ gekennzeichnet.
+          Eine ganz leere Meldung ergibt einen <strong>leeren Vordruck</strong> zum Ausfüllen von Hand.</li>
+        <li>Dateiname: <code>Meldung_Nr12_131534DEZ26.pdf</code> (Nr. und Abfassungszeit).</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="weitergabe">
+      <h2>6. Link und QR-Code</h2>
+      <table class="vergleich">
+        <thead><tr><th>Weg</th><th>enthält</th><th>geeignet für</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PDF</strong><br><small>„⤓ PDF“, „↗ PDF teilen …“</small></td>
+            <td>alles, mit Unterschrift; zugleich Ausdruck</td>
+            <td><strong>Hauptweg</strong>: Messenger, E-Mail, AirDrop, USB-Stick; Übernahme ins ETB</td></tr>
+          <tr><td><strong>Link</strong><br><small>„▦ Link &amp; QR-Code“</small></td>
+            <td>alles, mit Unterschrift</td>
+            <td>schnell per Messenger oder E-Mail</td></tr>
+          <tr><td><strong>QR-Code</strong><br><small>„▦ Link &amp; QR-Code“</small></td>
+            <td>alles außer dem <strong>Unterschriftsbild</strong></td>
+            <td>Gerät zu Gerät ohne Netz, oder ausgedruckt („QR-Codes als PDF“)</td></tr>
+        </tbody>
+      </table>
+      <p class="hinweis">Link und QR-Code gibt es erst, wenn die Meldung abgesendet bzw. der Eingang erfasst ist.</p>
+      <h3>Senden</h3>
+      <ul>
+        <li>Im Dialog „Link &amp; QR-Code“: <strong>„Link kopieren“</strong>, <strong>„Link teilen …“</strong> (Teilen-Menü des
+          Handys), <strong>„QR-Code als PNG“</strong> (Bild des angezeigten Codes) und <strong>„QR-Codes als PDF“</strong>
+          (alle Codes zum Ausdrucken).</li>
+        <li>Lange Meldungen werden auf <strong>mehrere QR-Codes</strong> verteilt („Code 1 von 3“ – mit ‹ › blättern).
+          Alle Codes nacheinander einlesen.</li>
+        <li>Link und QR-Code verweisen auf <code>https://meldung.tz-lehrte.de/</code>. Die Daten stehen hinter dem „#“ und werden
+          nicht an einen Server übertragen.</li>
+      </ul>
+      <h3>Empfangen</h3>
+      <ul>
+        <li><strong>Link:</strong> einfach öffnen – die Meldung wird eingelesen.</li>
+        <li><strong>QR-Code:</strong> in der Liste (☰ auf dem Handy) <strong>„▦ QR-Code einlesen“</strong> →
+          <strong>„Kamera starten“</strong> oder <strong>„Foto/Bild wählen“</strong> (Foto oder Screenshot eines Codes), dann „Übernehmen“.</li>
+        <li><strong>PDF oder Sicherungsdatei:</strong> in der Liste <strong>„⤒ Meldung einlesen (PDF/Datei)“</strong>.</li>
+        <li><strong>Handy als Scanner (PC ohne Kamera):</strong> Am PC „▦ QR-Code einlesen“ → <strong>„📱 Handy als Scanner“</strong>.
+          Den angezeigten Code mit der Kamera des Smartphones scannen; die App öffnet sich dort als <strong>„Scanner für PC“</strong>.
+          Jeder QR-Code, den das Handy dann liest, wird an den PC übertragen. Mit <strong>„Beenden“</strong> (Handy) bzw.
+          <strong>„Verbindung beenden“</strong> (PC) wird getrennt.
+          <br><small>Für den Verbindungsaufbau brauchen PC und Handy Internet; vermittelt wird über den öffentlichen Dienst PeerJS.
+          Die Inhalte gehen verschlüsselt von Gerät zu Gerät.</small></li>
+      </ul>
+      <h3>Was beim erneuten Einlesen passiert</h3>
+      <ul>
+        <li>Ist die Meldung noch nicht auf dem Gerät, wird sie angelegt.</li>
+        <li>Ist sie schon da, werden <strong>Eingang und Erledigung ergänzt</strong>, wenn sie hier noch fehlen – so kommt z. B.
+          die Erledigung zum Absender zurück. Es wird nichts überschrieben.</li>
+        <li>Weicht die eingelesene Fassung im festgeschriebenen Teil ab, wird sie als eigene Meldung abgelegt.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="etb">
+      <h2>7. Übergabe an das Einsatztagebuch</h2>
+      <p>Eine festgeschriebene Meldung kann in ein Einsatztagebuch der App „Einsatztagebuch“ übernommen werden – als neuer
+        Eintrag, mit der Meldungs-PDF als <strong>Anlage</strong>.</p>
+      <h3>Auf demselben Gerät: „→ An ETB übergeben“</h3>
+      <ol>
+        <li><strong>„→ An ETB übergeben“</strong> tippen. Das Einsatztagebuch öffnet sich in einem neuen Fenster bzw. Tab.</li>
+        <li>Im <strong>gerade geöffneten Einsatztagebuch</strong> wird ein Eintrag vorbereitet: Text der Meldung in
+          „Darstellung der Ereignisse“, die PDF als Anlage.</li>
+        <li>Dort prüfen, bei Bedarf ergänzen und <strong>„Eintragen“</strong> tippen. Erst dann steht die Meldung im ETB.</li>
+      </ol>
+      <p class="hinweis">Lässt der Browser kein neues Fenster zu (Pop-up-Sperre) oder antwortet das ETB nicht, die PDF speichern
+        und im Einsatztagebuch über „✉ Meldung übernehmen“ einlesen.</p>
+      <h3>Auf einem anderen Gerät</h3>
+      <p>Die PDF weiterschicken (<a href="#pdf">„↗ PDF teilen …“</a>). Im Einsatztagebuch beim neuen Eintrag
+        <strong>„✉ Meldung übernehmen“</strong> tippen und die PDF wählen.</p>
+    </section>
+
+    <section class="karte" id="pruefsumme">
+      <h2>8. Festschreiben und Prüfsumme</h2>
+      <ul>
+        <li>Mit „Absenden“ bzw. „Eingang erfassen“ wird die Meldung <strong>festgeschrieben</strong>: Nr., Übermittelt, Absender,
+          Empfänger, Ausgang, Inhalt, Verfasser, Abfassungszeit und Unterschrift lassen sich nicht mehr ändern – bei selbst
+          erfassten Eingängen auch der Eingang. Änderbar bleiben nur <strong>Eingang</strong> (einmal bestätigen) und
+          <strong>Erledigung</strong>.</li>
+        <li>Über den festgeschriebenen Teil wird eine <strong>Prüfsumme (SHA-256)</strong> gebildet. Oben steht
+          <strong>„✓ Prüfsumme in Ordnung“</strong>; wurden gespeicherte oder weitergegebene Daten verändert, erscheint
+          <strong>„⚠ Inhalt verändert“</strong>.</li>
+        <li>Oben steht der <strong>Stand</strong>: Entwurf → Abgesendet → Eingegangen → Erledigt.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="liste">
+      <h2>9. Mehrere Meldungen, Sicherung, Löschen</h2>
+      <ul>
+        <li>Links (auf dem Handy über <strong>☰</strong>) stehen alle Meldungen auf dem Gerät, die zuletzt bearbeitete oben;
+          antippen zum Öffnen. <strong>AUS</strong> = hier geschrieben (Ausgang), <strong>EIN</strong> = empfangen
+          (Eingang oder eingelesen), grau = Entwurf.</li>
+        <li><strong>„⤓ Alle als Datei sichern“</strong> speichert alle Meldungen in einer Datei; einlesen über
+          „⤒ Meldung einlesen (PDF/Datei)“.</li>
+        <li><strong>„Vom Gerät löschen“</strong> entfernt die geöffnete Meldung von diesem Gerät (nach Rückfrage; dort kann mit
+          <strong>„PDF sichern“</strong> vorher noch die PDF gespeichert werden). Weitergegebene Fassungen bleiben erhalten.</li>
+        <li><strong>„← Alle Apps“</strong> führt zur Übersicht der TZ-Apps, <strong>„Anleitung“</strong> (auf dem Handy „?“)
+          zu dieser Seite.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="darstellung">
+      <h2>10. Darstellung hell/dunkel</h2>
+      <p>Oben im Kopf schaltet der Knopf <strong>„Darstellung: Automatisch“</strong> (auf dem Handy nur das Symbol) bei jedem
+        Tippen weiter: <strong>Automatisch → Hell → Dunkel</strong> → Automatisch …</p>
+      <ul>
+        <li><strong>Automatisch</strong> (Standard) übernimmt die Systemeinstellung des Geräts bzw. Browsers.</li>
+        <li>Die Wahl bleibt auf dem Gerät gespeichert und gilt auch für Anleitung und Impressum.</li>
+        <li>PDF und Ausdruck bleiben immer schwarz auf weiß.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="wichtig">
+      <h2>11. Wichtig zu wissen</h2>
+      <ul>
+        <li>Die Daten liegen <strong>nur im Browser dieses Geräts</strong>. Werden die Browserdaten gelöscht oder wird im
+          privaten Modus gearbeitet, sind sie weg. Deshalb wichtige Meldungen als PDF sichern.</li>
+        <li>Datum und Uhrzeit kommen von der Uhr des Geräts – sie sollte richtig gehen. Ein bestätigter Eingang liegt nie vor dem Ausgang.</li>
+        <li>In der PDF stehen nur Zeichen, die die Standardschrift kennt; z. B. Emojis werden durch „?“ ersetzt.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <a href="./">Meldung</a> ·
+    <a href="https://github.com/lukas2138/tz-app-meldung" target="_blank" rel="noopener">Quellcode</a> ·
+    <a href="impressum.html">Impressum</a>
+  </footer>
+</body>
+</html>

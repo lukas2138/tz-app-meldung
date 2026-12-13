@@ -1,0 +1,24 @@
+# Regeln für Änderungen an tz-app-meldung
+
+## Anleitung immer mitpflegen (verbindlich)
+
+`anleitung.html` beschreibt die Nutzung und alle Möglichkeiten der App. **Bei jeder Änderung** an Funktionen,
+Bedienung, Knopf- oder Feldbeschriftungen, Formaten, PDF-Ausgabe, Weitergabe/Einlesen, Übergabe an das Einsatztagebuch,
+Grenzen oder Verhalten **wird `anleitung.html` im selben Commit angepasst**. Die Anleitung darf nie etwas beschreiben, das es
+nicht (mehr) gibt, und muss jede neue Funktion enthalten. Danach `README.md` auf Stimmigkeit prüfen.
+`test/anleitung.test.ts` prüft, dass jeder Knopf der App in der Anleitung vorkommt.
+
+Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests, Build).
+
+## Weitere Arbeitsweise
+
+- Vom Nutzer im Chat genannte Issues als GitHub-Issue im Repo anlegen und mit `Fixes #n` im Commit schließen.
+- Sprache in Oberfläche, Anleitung, Commits und Issues: Deutsch.
+- `npm run build` (Typprüfung + Tests + Build) muss vor dem Push durchlaufen.
+- Link und QR-Code verwenden die feste Adresse `https://meldung.tz-lehrte.de/` (`src/codec.ts`, `APP_ADRESSE`).
+- Grundsätze der App: Layout nach Vorlage „Allgemeiner Meldevordruck (Fb Fü 1)“, DIN A5; festgeschriebene Meldungen
+  (nach „Absenden“/„Eingang erfassen“) sind unveränderlich, nur Eingang und Erledigung werden ergänzt; Daten bleiben lokal.
+- Schnittstelle zur App Einsatztagebuch (`tz-app-einsatztagebuch`):
+  - Jede Meldungs-PDF enthält die eingebettete Datei `tz-meldung.json` (Format `tz-meldung`, siehe `src/codec.ts`).
+    `src/pdfdaten.ts` gibt es gleichlautend in beiden Repos – Änderungen am Format in beiden Apps nachziehen.
+  - Direkte Übergabe per `postMessage` (`src/etb.ts`): `tz-etb-bereit` → `tz-meldung` { name, pdf } → `tz-etb-ergebnis`.

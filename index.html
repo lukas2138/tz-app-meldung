@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meldung – TZ-App</title>
+  <meta name="description" content="Allgemeiner Meldevordruck (Fb Fü 1) – Meldungen absenden und empfangen, PDF, Link und QR-Code, Übergabe ans Einsatztagebuch. Daten bleiben lokal im Browser.">
+  <meta name="theme-color" content="#003399">
+  <script>try{var t=localStorage.getItem('tz-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t}catch(e){}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header class="kopf">
+    <button class="nur-mobil knopf-flach" id="btn-liste" aria-label="Liste anzeigen">☰</button>
+    <a class="knopf-start" id="btn-apps" href="https://lukas2138.github.io/tz-app-startseite/" title="Zur Übersicht aller TZ-Apps">←&nbsp;<span class="nur-breit">Alle </span>Apps</a>
+    <a class="knopf-start" id="btn-anleitung" href="anleitung.html" title="Anleitung: Nutzung und Möglichkeiten der App"><span class="nur-breit">Anleitung</span><span class="nur-schmal">?</span></a>
+    <h1>Meldung</h1>
+    <span class="kopf-hinweis">Daten bleiben lokal auf diesem Gerät</span>
+    <button class="knopf-start" id="btn-thema" type="button"><span class="thema-symbol" data-thema-symbol></span><span class="nur-breit">&nbsp;Darstellung: <span data-thema-text>Automatisch</span></span></button>
+    <button class="knopf primaer" id="btn-neu"><span class="nur-breit">+ Neue Meldung</span><span class="nur-schmal">+ Neu</span></button>
+  </header>
+
+  <div class="raster">
+    <aside class="liste" id="liste">
+      <h2>Meldungen</h2>
+      <ul id="meldungen"></ul>
+      <div class="liste-aktionen">
+        <h3>Weitergabe empfangen</h3>
+        <button class="knopf" id="btn-qr-lesen">▦ QR-Code einlesen</button>
+        <label class="knopf">⤒ Meldung einlesen (PDF/Datei)<input type="file" id="datei-import" accept="application/pdf,.pdf,application/json,.json,text/plain,.txt" hidden></label>
+        <h3>Sicherung</h3>
+        <button class="knopf" id="btn-alle-sichern">⤓ Alle als Datei sichern</button>
+        <p class="hinweis">Eingelesene Meldungen erscheinen hier in der Liste. Beim Empfänger wird dann der Eingang bestätigt und die Erledigung eingetragen.</p>
+      </div>
+    </aside>
+
+    <main class="editor" id="editor">
+      <section class="karte">
+        <div class="abschnitt-kopf">
+          <div class="umschalter" role="radiogroup" aria-label="Richtung">
+            <label><input type="radio" name="richtung" value="ausgang" id="r-ausgang"><span>↗ Ausgang <small class="nur-breit">– ich sende</small></span></label>
+            <label><input type="radio" name="richtung" value="eingang" id="r-eingang"><span>↘ Eingang <small class="nur-breit">– ich empfange</small></span></label>
+          </div>
+          <div class="status">
+            <span class="marke grau" id="stand">Entwurf</span>
+            <span class="marke" id="pruef" hidden></span>
+            <span class="marke grau" id="herkunft" hidden>Eingelesen</span>
+          </div>
+        </div>
+        <p class="hinweis" id="richtung-hinweis"></p>
+        <div class="feldreihe">
+          <label class="feld feld-nr">Nr.
+            <input id="f-nr" autocomplete="off" inputmode="text">
+          </label>
+          <fieldset class="feld wege">
+            <legend>Übermittelt</legend>
+            <label><input type="checkbox" data-weg="funk"> Funk</label>
+            <label><input type="checkbox" data-weg="melder"> Melder</label>
+            <label><input type="checkbox" data-weg="telefon"> Telefon</label>
+            <label><input type="checkbox" data-weg="fax"> Fax-Nr.</label>
+            <input id="f-fax" class="fax" autocomplete="off" placeholder="Fax-Nr." hidden>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="karte">
+        <div class="adress-raster">
+          <label class="feld">Absender
+            <textarea id="f-absender" rows="2" placeholder="z. B. Zugführer TZ OV Lehrte"></textarea>
+          </label>
+          <div class="feld zeitfeld">Ausgang
+            <output id="o-ausgang">–</output>
+            <input type="datetime-local" id="f-ausgang" hidden title="Ausgang beim Absender – nur angeben, wenn bekannt">
+          </div>
+          <label class="feld">Empfänger
+            <textarea id="f-empfaenger" rows="2" placeholder="z. B. Einsatzleitung"></textarea>
+          </label>
+          <div class="feld zeitfeld">Eingang
+            <output id="o-eingang">–</output>
+          </div>
+        </div>
+      </section>
+
+      <section class="karte">
+        <div class="abschnitt-kopf">
+          <h2>Inhalt</h2>
+          <span class="hinweis merke"><strong>Merke:</strong> WO WANN WAS WIE WER</span>
+        </div>
+        <textarea id="f-inhalt" class="inhalt" rows="9" placeholder="WO … WANN … WAS … WIE … WER …"></textarea>
+        <p class="hinweis" id="blaetter"></p>
+      </section>
+
+      <section class="karte">
+        <div class="feldreihe">
+          <label class="feld feld-breit">Verfasser
+            <input id="f-verfasser" autocomplete="name">
+          </label>
+          <div class="feld zeitfeld">Abfassungszeit
+            <output id="o-abfassung">–</output>
+            <input type="datetime-local" id="f-abfassung" hidden title="Abfassungszeit beim Absender – nur angeben, wenn bekannt">
+          </div>
+        </div>
+        <div class="sig-anzeige" id="sig-anzeige" hidden></div>
+        <div class="feldreihe">
+          <label class="feld feld-breit">Erledigung
+            <textarea id="f-erledigung" rows="2" placeholder="beim Empfänger: was wurde veranlasst?"></textarea>
+          </label>
+        </div>
+        <p class="hinweis" id="erledigung-hinweis"></p>
+      </section>
+
+      <section class="karte aktionen" id="aktionen-entwurf">
+        <button class="knopf primaer" id="btn-absenden">✉ Absenden</button>
+        <button class="knopf primaer" id="btn-erfassen">✔ Eingang erfassen</button>
+        <span class="hinweis">Danach ist die Meldung festgeschrieben und kann nicht mehr geändert werden.</span>
+      </section>
+      <section class="karte aktionen" id="aktionen-eingang" hidden>
+        <button class="knopf primaer" id="btn-eingang">✔ Eingang bestätigen</button>
+        <span class="hinweis">Setzt Datum und Uhrzeit des Eingangs auf jetzt.</span>
+      </section>
+
+      <section class="karte aktionen">
+        <button class="knopf primaer" id="btn-pdf">⤓ PDF</button>
+        <button class="knopf" id="btn-drucken">⎙ Drucken</button>
+        <button class="knopf" id="btn-pdf-teilen" hidden>↗ PDF teilen …</button>
+        <button class="knopf" id="btn-teilen">▦ Link &amp; QR-Code</button>
+        <button class="knopf" id="btn-etb">→ An ETB übergeben</button>
+        <span class="trenner"></span>
+        <button class="knopf gefahr" id="btn-loeschen">Vom Gerät löschen</button>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dlg-absenden" class="dialog dialog-mittel">
+    <form method="dialog" class="dialog-kopf">
+      <h2 id="ab-titel">Meldung absenden</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis" id="ab-hinweis"></p>
+    <fieldset class="person">
+      <legend>Unterschrift Verfasser (freiwillig)</legend>
+      <div class="unterschrift"><canvas id="ab-sig"></canvas><span class="sig-linie">Unterschrift</span><button type="button" class="knopf-flach" id="ab-sig-leeren">Leeren</button></div>
+    </fieldset>
+    <p class="hinweis">Ohne Unterschrift bleibt das Feld frei. Nach dem Festschreiben lassen sich die Angaben nicht mehr ändern – nur noch Eingang und Erledigung.</p>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="ab-abbrechen">Abbrechen</button>
+      <button class="knopf primaer" id="ab-ok">Absenden</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-teilen" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Link &amp; QR-Code</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis">Wer den Link öffnet oder die QR-Codes einliest, bekommt die Meldung auf sein Gerät – z. B. um dort den Eingang zu bestätigen. Die Daten stehen hinter dem „#“ und werden nicht an einen Server übertragen.</p>
+    <p class="hinweis" id="teilen-umfang"></p>
+    <div class="qr" id="qr"></div>
+    <div class="blaettern" id="qr-blaettern">
+      <button class="knopf" id="qr-zurueck" aria-label="vorheriger Code">‹</button>
+      <span id="qr-stand"></span>
+      <button class="knopf" id="qr-weiter" aria-label="nächster Code">›</button>
+    </div>
+    <textarea id="link" rows="3" readonly></textarea>
+    <div class="aktionen">
+      <button class="knopf primaer" id="btn-link-kopieren">Link kopieren</button>
+      <button class="knopf" id="btn-link-teilen" hidden>Link teilen …</button>
+      <button class="knopf" id="btn-qr-png">QR-Code als PNG</button>
+      <button class="knopf" id="btn-qr-pdf">QR-Codes als PDF</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-loeschen" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Vom Gerät löschen</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p>Die Meldung „<strong id="loeschen-name"></strong>“ wird von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.</p>
+    <p class="hinweis">Vorher als PDF sichern. Weitergegebene Fassungen auf anderen Geräten bleiben erhalten.</p>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="loeschen-sichern">⤓ PDF sichern</button>
+      <button class="knopf" id="loeschen-abbrechen">Abbrechen</button>
+      <button class="knopf gefahr-voll" id="loeschen-ok">Löschen</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-qr-lesen" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2>QR-Code einlesen</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis">QR-Codes nacheinander vor die Kamera halten – bei mehreren Codes alle Teile. Oder ein Foto bzw. einen Screenshot wählen.</p>
+    <div class="kamera" id="qrl-kamera" hidden>
+      <video id="qrl-video" playsinline muted></video>
+      <div class="kamera-rahmen"></div>
+    </div>
+    <p class="qrl-status" id="qrl-status"></p>
+    <div class="start-sicherung">
+      <button class="knopf" id="qrl-kamera-btn">📷 Kamera starten</button>
+      <label class="knopf">🖼 Foto/Bild wählen<input type="file" id="qrl-datei" accept="image/*" multiple hidden></label>
+      <button class="knopf" id="qrl-handy-btn" title="Ein Smartphone als Kamera verwenden – z. B. für einen PC ohne Kamera">📱 Handy als Scanner</button>
+    </div>
+    <div class="handy-koppeln" id="qrl-handy" hidden>
+      <p class="hinweis">Diesen Code mit der Kamera des Smartphones scannen. Die App öffnet sich dort als Scanner; jeder damit gelesene QR-Code kommt hier an. PC und Handy brauchen Internet für den Verbindungsaufbau.</p>
+      <div class="qr qr-klein" id="qrl-handy-qr"></div>
+      <p class="qrl-status" id="qrl-handy-status"></p>
+      <button class="knopf" id="qrl-handy-ende">Verbindung beenden</button>
+    </div>
+    <ul class="qrl-liste" id="qrl-liste"></ul>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="qrl-abbrechen">Abbrechen</button>
+      <button class="knopf primaer" id="qrl-uebernehmen" disabled>Übernehmen</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-fernscanner" class="dialog dialog-schmal">
+    <div class="dialog-kopf">
+      <h2>Scanner für PC</h2>
+    </div>
+    <p class="qrl-status" id="fs-status">Verbinde mit dem PC …</p>
+    <div class="kamera" id="fs-kamera" hidden>
+      <video id="fs-video" playsinline muted></video>
+      <div class="kamera-rahmen"></div>
+    </div>
+    <p class="hinweis">QR-Codes einer Meldung (vom Bildschirm oder ausgedruckt) vor die Kamera halten – sie werden an den PC übertragen und dort eingelesen.</p>
+    <ul class="qrl-liste" id="fs-liste"></ul>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="fs-kamera-btn" hidden>📷 Kamera starten</button>
+      <button class="knopf primaer" id="fs-ende">Beenden</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="meldung" role="status" aria-live="polite"></div>
+
+  <footer class="fuss">
+    Layout nach Vorlage „Allgemeiner Meldevordruck (Fb Fü 1)“ ·
+    <a href="https://github.com/lukas2138/tz-app-meldung" target="_blank" rel="noopener">Quellcode</a> ·
+    <a href="anleitung.html">Anleitung</a> ·
+    <a href="impressum.html">Impressum</a>
+  </footer>
+</body>
+</html>
