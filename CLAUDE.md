@@ -20,7 +20,8 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
   (nach „Absenden“/„Eingang erfassen“) sind unveränderlich, nur Eingang und Erledigung werden ergänzt; Daten bleiben lokal.
 - Schnittstelle zur App Einsatztagebuch (`tz-app-einsatztagebuch`):
   - Jede Meldungs-PDF enthält die eingebettete Datei `tz-meldung.json` (Format `tz-meldung`, siehe `src/codec.ts`).
-    `src/pdfdaten.ts` gibt es gleichlautend in beiden Repos – Änderungen am Format in beiden Apps nachziehen.
+    `src/pdfdaten.ts` gibt es gleichlautend in tz-app-meldung, tz-app-einsatztagebuch und tz-app-atemschutzueberwachung –
+    Änderungen in allen drei Repos nachziehen.
   - Direkte Übergabe per `postMessage` (`src/etb.ts`): `tz-etb-bereit` → `tz-meldung` { name, pdf } → `tz-etb-ergebnis`.
   - Bereits geöffnete ETB-Tabs (Issue #2): unsichtbares iframe `bruecke.html` des ETB (`EtbBruecke`), dieses erreicht die
     Tabs über BroadcastChannel `tz-etb-meldung`.
