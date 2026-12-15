@@ -20,8 +20,12 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
   (nach „Absenden“/„Eingang erfassen“) sind unveränderlich, nur Eingang und Erledigung werden ergänzt; Daten bleiben lokal.
 - Schnittstelle zur App Einsatztagebuch (`tz-app-einsatztagebuch`):
   - Jede Meldungs-PDF enthält die eingebettete Datei `tz-meldung.json` (Format `tz-meldung`, siehe `src/codec.ts`).
-    `src/pdfdaten.ts` gibt es gleichlautend in tz-app-meldung, tz-app-einsatztagebuch und tz-app-atemschutzueberwachung –
-    Änderungen in allen drei Repos nachziehen.
+    `src/pdfdaten.ts` gibt es gleichlautend in tz-app-meldung, tz-app-einsatztagebuch, tz-app-atemschutzueberwachung und
+    tz-app-abstuetzen – Änderungen in allen vier Repos nachziehen.
   - Direkte Übergabe per `postMessage` (`src/etb.ts`): `tz-etb-bereit` → `tz-meldung` { name, pdf } → `tz-etb-ergebnis`.
   - Bereits geöffnete ETB-Tabs (Issue #2): unsichtbares iframe `bruecke.html` des ETB (`EtbBruecke`), dieses erreicht die
     Tabs über BroadcastChannel `tz-etb-meldung`.
+- Verbindung zu einem Einsatztagebuch auf einem anderen Gerät (Issue #3): `src/kopplung.ts` (Technik, gleichlautend in
+  tz-app-einsatztagebuch, tz-app-meldung, tz-app-einsatzauftrag, tz-app-atemschutzueberwachung und tz-app-abstuetzen, samt
+  `test/kopplung.test.ts`) und `src/geraete.ts` (Bedienung, gleichlautend in den vier sendenden Apps). Änderungen überall
+  nachziehen, sonst verstehen sich die Apps nicht mehr. `VITE_PEER_SERVER` muss in allen Apps gleich sein.

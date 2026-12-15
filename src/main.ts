@@ -1,6 +1,7 @@
 import './style.css';
 import { TeileSammler, dateiInhalt, dateiLesen, linkFuer, lesen, qrInhalte, type Teil } from './codec';
 import { ETB_ADRESSE, ETB_FENSTER, EtbBruecke, anEtbUebergeben } from './etb';
+import { etbGeraet } from './geraete';
 import { empfangen, scannerAdresse, scannerKennungAusAdresse, verbinden, type Empfaenger, type Sender } from './fernscanner';
 import {
   STAND_TEXT,
@@ -665,12 +666,17 @@ function etbNeuerTab(m: Meldung): void {
   });
 }
 
-btnEtb.addEventListener('click', () => {
+function etbUebergeben(aufDiesemGeraet = false): void {
   if (!festgeschrieben(aktiv)) {
     fehler(new Error('Bitte die Meldung zuerst absenden bzw. den Eingang erfassen.'));
     return;
   }
   const m = aktiv;
+  // Mit dem Einsatztagebuch auf einem anderen Gerät verbunden (Issue #3)
+  if (anderesGeraet.gekoppelt && !aufDiesemGeraet) {
+    void mitKnopf(btnEtb, () => anderesGeraet.uebergeben(async () => (await pdfErzeugen(m)).bytes));
+    return;
+  }
   if (!bruecke.vorhanden) {
     etbNeuerTab(m);
     return;
@@ -685,7 +691,9 @@ btnEtb.addEventListener('click', () => {
     }
     melden('Das Einsatztagebuch ist nicht mehr geöffnet. Bitte noch einmal „→ An ETB übergeben“ tippen – es öffnet sich dann neu.', 8000);
   });
-});
+}
+const anderesGeraet = etbGeraet({ app: 'meldung', melden, lokal: () => etbUebergeben(true) });
+btnEtb.addEventListener('click', () => etbUebergeben());
 
 $('btn-loeschen').addEventListener('click', () => {
   $('loeschen-name').textContent = bezeichnung(aktiv);
