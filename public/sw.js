@@ -5,8 +5,18 @@
 const CACHE = 'tz-meldung-v2';
 const VORAB = ['./', 'index.html', 'anleitung.html', 'manifest.webmanifest', 'icons/icon.svg'];
 
+// Die Seiten nennen ihre Skripte und Styles (assets/…) – beim Installieren gleich mit ablegen,
+// damit die App schon nach dem ersten Aufruf ohne Netz startet.
+async function vorabLaden() {
+  const c = await caches.open(CACHE);
+  await c.addAll(VORAB);
+  const seiten = await Promise.all(['index.html', 'anleitung.html'].map(async (s) => (await c.match(s)).text()));
+  const dateien = seiten.flatMap((t) => [...t.matchAll(/(?:src|href)="(?:\.\/)?(assets\/[^"]+)"/g)].map((m) => m[1]));
+  await c.addAll([...new Set(dateien)]);
+}
+
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(VORAB)).then(() => self.skipWaiting()));
+  e.waitUntil(vorabLaden().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -24,14 +34,16 @@ self.addEventListener('fetch', (e) => {
     caches.open(CACHE).then(async (c) => {
       if (seite) {
         try {
-          const r = await fetch(req, { cache: 'no-cache' });
+          // Im WLAN ohne Internet kann eine Anfrage lange hängen – dann nach 4 s die gespeicherte Fassung nehmen
+          const bekannt = await c.match(req, { ignoreSearch: true, ignoreVary: true });
+          const r = await fetch(req, { cache: 'no-cache', ...(bekannt ? { signal: AbortSignal.timeout(4000) } : {}) });
           if (r.ok) c.put(req, r.clone());
           return r;
         } catch {
-          return (await c.match(req, { ignoreSearch: true })) || (await c.match('./')) || Response.error();
+          return (await c.match(req, { ignoreSearch: true, ignoreVary: true })) || (await c.match('./')) || Response.error();
         }
       }
-      const treffer = await c.match(req, { ignoreSearch: true });
+      const treffer = await c.match(req, { ignoreSearch: true, ignoreVary: true });
       if (treffer) return treffer;
       const r = await fetch(req);
       if (r.ok) c.put(req, r.clone());
